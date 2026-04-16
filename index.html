@@ -8,18 +8,73 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   @keyframes neonPulse { 0%, 100% { box-shadow: 0 0 5px var(--neon), 0 0 10px var(--neon), 0 0 20px var(--neon); } 50% { box-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon), 0 0 40px var(--neon), 0 0 60px var(--neon); } }
   @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes slotGlow { 0%, 100% { border-color: rgba(0, 212, 255, 0.3); box-shadow: 0 0 8px rgba(0, 212, 255, 0.15); } 50% { border-color: rgba(0, 212, 255, 0.8); box-shadow: 0 0 16px rgba(0, 212, 255, 0.25); } }
   @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
   @keyframes successPop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.02); } 100% { transform: scale(1); opacity: 1; } }
   @keyframes slotAppear { 0% { opacity: 0; transform: scale(0.85); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
 
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(145deg, #080818 0%, #0f0a20 50%, #060a1a 100%); min-height: 100vh; color: #d0d0f0; overflow-x: hidden; position: relative; }
   #particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  
+  /* Стартовый экран */
+  .welcome-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(4, 4, 22, 0.98); z-index: 3000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 30px;
+    animation: fadeInUp 0.6s ease;
+  }
+  .welcome-screen .welcome-icon { font-size: 5rem; margin-bottom: 20px; animation: neonPulse 2s ease-in-out infinite; --neon: #00d4ff; }
+  .welcome-screen h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    background: linear-gradient(90deg, #00d4ff, #b44aff, #ff44aa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 25px;
+  }
+  .welcome-screen .welcome-text {
+    font-size: 1.05rem; color: rgba(255,255,255,0.75);
+    max-width: 650px; line-height: 1.7; margin-bottom: 20px;
+  }
+  .welcome-screen .info-box {
+    background: rgba(0, 212, 255, 0.08); border: 1.5px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px; padding: 20px 25px; margin: 20px 0;
+    max-width: 600px; text-align: left;
+  }
+  .welcome-screen .info-box h3 {
+    color: #00d4ff; margin-bottom: 12px; font-size: 1.2rem;
+  }
+  .welcome-screen .info-box p {
+    color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px;
+  }
+  .welcome-screen .info-box .highlight {
+    color: #00ff88; font-weight: 600;
+  }
+  .welcome-screen .btn-start {
+    background: linear-gradient(90deg, #00d4ff, #b44aff);
+    border: none; color: #fff; padding: 16px 50px;
+    border-radius: 30px; font-size: 1.2rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 15px;
+  }
+  .welcome-screen .btn-start:hover {
+    transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  }
+
   .game-container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 15px; min-height: 100vh; }
   .header { text-align: center; padding: 15px 0 10px; }
   .header h1 { font-size: clamp(1.3rem, 4vw, 2rem); background: linear-gradient(90deg, #00d4ff, #b44aff, #ff44aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; letter-spacing: 1px; }
-  .socket-badge { display: inline-block; padding: 5px 16px; border-radius: 18px; font-size: clamp(0.8rem, 2.5vw, 1rem); font-weight: 700; border: 2px solid #00d4ff; background: rgba(0, 212, 255, 0.08); color: #00d4ff; text-shadow: 0 0 8px rgba(0, 212, 255, 0.4); animation: neonPulse 2.5s ease-in-out infinite; --neon: #00d4ff; }
+  
+  /* Интерактивный сокет */
+  .socket-badge {
+    display: inline-block; padding: 5px 16px; border-radius: 18px;
+    font-size: clamp(0.8rem, 2.5vw, 1rem); font-weight: 700;
+    border: 2px solid #00d4ff; background: rgba(0, 212, 255, 0.08);
+    color: #00d4ff; text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+    animation: neonPulse 2.5s ease-in-out infinite; --neon: #00d4ff;
+    cursor: pointer; transition: transform 0.2s;
+  }
+  .socket-badge:hover { transform: scale(1.05); }
   .socket-badge.amd { border-color: #ff4444; background: rgba(255, 68, 68, 0.08); color: #ff6666; --neon: #ff4444; }
+  
   .progress-bar-container { width: 100%; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; margin: 12px 0; overflow: hidden; }
   .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #b44aff); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
   .step-indicator { text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
@@ -31,36 +86,28 @@
   .motherboard-visual svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 
   .slot-overlay { position: absolute; border: 1.5px dashed rgba(255, 255, 255, 0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; transition: all 0.3s ease; cursor: default; background: rgba(10, 10, 20, 0.5); z-index: 5; pointer-events: auto; }
-  .slot-overlay.active { border-color: #00d4ff; background: rgba(0, 212, 255, 0.06); animation: slotGlow 1.8s ease-in-out infinite; cursor: pointer; }
+  /* УБРАНА ПОДСВЕТКА active - слоты теперь не подсвечиваются */
   .slot-overlay.filled { border-color: #00ff88; border-style: solid; background: rgba(0, 255, 136, 0.08); animation: none; cursor: default; }
   .slot-overlay.hidden { opacity: 0; pointer-events: none; border: none; background: transparent; }
   .slot-overlay.appearing { animation: slotAppear 0.45s ease forwards; }
   .slot-overlay .slot-icon { font-size: clamp(1rem, 3.5vw, 1.6rem); margin-bottom: 2px; opacity: 0.5; transition: opacity 0.2s; }
-  .slot-overlay.active .slot-icon { opacity: 1; }
   .slot-overlay.filled .slot-icon { opacity: 1; }
   .slot-overlay .slot-label { font-size: clamp(0.45rem, 1.3vw, 0.6rem); color: rgba(255,255,255,0.4); line-height: 1.1; padding: 0 3px; }
-  .slot-overlay.active .slot-label { color: #00d4ff; }
   .slot-overlay.filled .slot-label { color: #00ff88; }
   .slot-overlay .slot-label-installed { font-size: 0.45rem; color: #00ff88; margin-top: 2px; font-weight: 600; }
 
-  /* Позиции слотов — без перекрытий */
+  /* Позиции слотов */
   .slot-cooler { width: 20%; height: 10%; top: 4%; left: 40%; }
   .slot-cpu { width: 16%; height: 14%; top: 42%; left: 42%; }
   .slot-ram { width: 7%; height: 22%; top: 40%; left: 66%; }
   .slot-gpu { width: 34%; height: 7%; top: 62%; left: 33%; }
   .slot-psu { width: 22%; height: 10%; bottom: 5%; left: 5%; }
   .slot-storage { width: 16%; height: 10%; bottom: 5%; right: 6%; }
-  /* ПРАВИЛЬНЫЙ КОРПУС — label снизу */
   .slot-case { 
     width: 94%; height: 92%; top: 4%; left: 3%; z-index: 1; border-color: rgba(255,255,255,0.03);
-    align-items: flex-end; /* Выравнивание иконок и текста вниз */
-    justify-content: flex-end;
-    padding-bottom: 8px; /* Отступ снизу */
+    align-items: flex-end; justify-content: flex-end; padding-bottom: 8px;
   }
-  .slot-case .slot-label {
-    margin-top: auto; /* Прижимает текст к низу */
-    padding-bottom: 4px;
-  }
+  .slot-case .slot-label { margin-top: auto; padding-bottom: 4px; }
 
   .components-section { background: rgba(8, 10, 25, 0.85); border: 1px solid rgba(0, 212, 255, 0.12); border-radius: 14px; padding: 12px; backdrop-filter: blur(12px); }
   .components-title { font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 10px; color: rgba(255,255,255,0.6); }
@@ -77,7 +124,7 @@
   .component-card.dragging { opacity: 0.4; transform: scale(0.95); }
   .drop-highlight { border-color: #00ff88 !important; background: rgba(0, 255, 136, 0.12) !important; box-shadow: 0 0 15px rgba(0, 255, 136, 0.2); }
   .drop-reject { animation: shake 0.4s ease; border-color: #ff4444 !important; background: rgba(255, 68, 68, 0.08) !important; }
-  .message-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10, 12, 30, 0.96); border: 2px solid #00d4ff; border-radius: 14px; padding: 22px; max-width: 380px; width: 90%; z-index: 1000; text-align: center; animation: successPop 0.35s ease; backdrop-filter: blur(20px); box-shadow: 0 0 35px rgba(0, 212, 255, 0.15); }
+  .message-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10, 12, 30, 0.96); border: 2px solid #00d4ff; border-radius: 14px; padding: 22px; max-width: 420px; width: 90%; z-index: 1000; text-align: center; animation: successPop 0.35s ease; backdrop-filter: blur(20px); box-shadow: 0 0 35px rgba(0, 212, 255, 0.15); }
   .message-popup.error { border-color: #ff4444; box-shadow: 0 0 35px rgba(255, 68, 68, 0.15); }
   .message-popup .msg-icon { font-size: 2.5rem; margin-bottom: 8px; }
   .message-popup .msg-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #00ff88; }
@@ -105,8 +152,40 @@
 </head>
 <body>
 <canvas id="particles-canvas"></canvas>
-<div class="game-container">
-  <div class="header"><h1>🖥️ Собери свой компьютер</h1><div class="socket-badge" id="socketBadge">Сокет: LGA 1700</div></div>
+
+<!-- Стартовый экран с приветствием -->
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-icon">🖥️</div>
+  <h1>Собери свой компьютер</h1>
+  <div class="welcome-text">
+    Привет! 👋<br><br>
+    Твоя задача — собрать настоящий игровой компьютер! 🎮<br><br>
+    Перетаскивай комплектующие из списка внизу в нужные места на материнской плате. 
+    Соблюдай порядок сборки — сначала процессор, потом кулер, и так далее. 
+    Удачи! 💪
+  </div>
+  
+  <div class="info-box">
+    <h3>🔌 Что такое сокет процессора?</h3>
+    <p>
+      <span class="highlight">Сокет</span> — это специальный разъём на материнской плате, 
+      куда устанавливается процессор. У разных процессоров разные сокеты!
+    </p>
+    <p>
+      💡 <strong>Важно:</strong> Процессор должен подходить под сокет. 
+      Если на плате <span class="highlight">LGA 1700</span> — нужен процессор Intel, 
+      если <span class="highlight">AM5</span> — AMD. Неправильный процессор просто не встанет!
+    </p>
+  </div>
+  
+  <button class="btn-start" onclick="startGame()">Начать сборку 🚀</button>
+</div>
+
+<div class="game-container" id="gameContainer" style="display:none;">
+  <div class="header">
+    <h1>🖥️ Собери свой компьютер</h1>
+    <div class="socket-badge" id="socketBadge" onclick="showSocketInfo()">Сокет: LGA 1700 ❓</div>
+  </div>
   <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
   <div class="step-indicator">Шаг <span id="stepNum">1</span> из <span>7</span>: <span id="stepName">Процессор</span></div>
   <div class="main-area">
@@ -154,7 +233,7 @@
           <text x="200" y="485" text-anchor="middle" fill="#2a2a32" font-size="8" font-family="monospace" font-weight="bold">MOTHERBOARD</text>
         </svg>
 
-        <!-- Слоты -->
+        <!-- Слоты (без подсветки active) -->
         <div class="slot-overlay slot-cpu" id="slot-cpu" data-step="1"><div class="slot-icon">🔲</div><div class="slot-label">Процессор</div></div>
         <div class="slot-overlay slot-cooler hidden" id="slot-cooler" data-step="2"><div class="slot-icon">❄️</div><div class="slot-label">Кулер</div></div>
         <div class="slot-overlay slot-ram" id="slot-ram" data-step="3"><div class="slot-icon">📊</div><div class="slot-label">ОЗУ</div></div>
@@ -166,7 +245,7 @@
     </div>
     <div class="components-section"><div class="components-title">📦 Компоненты</div><div class="components-grid" id="componentsGrid"></div></div>
   </div>
-  <div class="instructions">Перетащите компонент на нужный слот</div>
+  <div class="instructions">Перетащите компонент на нужное место</div>
 </div>
 
 <script>
@@ -206,6 +285,24 @@ let currentSocket = '';
 let currentStep = 0;
 let installedComponents = new Set();
 let dragState = { comp: null, ghost: null, card: null };
+let gameStarted = false;
+
+function startGame() {
+  gameStarted = true;
+  document.getElementById('welcomeScreen').style.display = 'none';
+  document.getElementById('gameContainer').style.display = 'block';
+  initGame();
+}
+
+function showSocketInfo() {
+  const cpuType = currentSocket === 'LGA 1700' ? 'Intel (например, Core i5-13600K)' : 'AMD (например, Ryzen 7 7800X3D)';
+  showMessage('💡', 'Что такое сокет?', 
+    `<strong>Сокет</strong> — это разъём на материнской плате для установки процессора.<br><br>
+    🔹 Ваш сокет: <strong style="color:#00d4ff">${currentSocket}</strong><br>
+    🔹 Подходящий процессор: <strong style="color:#00ff88">${cpuType}</strong><br><br>
+    ⚠️ Если выбрать неправильный процессор, он просто не подойдёт!`, 
+    false);
+}
 
 function getCompSVG(type) {
   const svgs = {
@@ -224,7 +321,7 @@ function getCompSVG(type) {
 function resetSlots() {
   const defaults = { 'slot-cpu': ['🔲','Процессор'], 'slot-cooler': ['❄️','Кулер'], 'slot-ram': ['📊','ОЗУ'], 'slot-gpu': ['🎮','Видеокарта'], 'slot-psu': ['⚡','Блок питания'], 'slot-storage': ['💾','HDD / SSD'], 'slot-case': ['🏗️','Корпус'] };
   document.querySelectorAll('.slot-overlay').forEach(slot => {
-    slot.classList.remove('active','filled','hidden','appearing','drop-highlight','drop-reject');
+    slot.classList.remove('filled','hidden','appearing','drop-highlight','drop-reject');
     const def = defaults[slot.id];
     if(def) { slot.querySelector('.slot-icon').textContent = def[0]; slot.querySelector('.slot-label').textContent = def[1]; }
     const inst = slot.querySelector('.slot-label-installed'); if(inst) inst.remove();
@@ -234,7 +331,7 @@ function resetSlots() {
 function initGame() {
   currentSocket = Math.random() < 0.5 ? 'LGA 1700' : 'AM5';
   const badge = document.getElementById('socketBadge');
-  badge.textContent = `Сокет: ${currentSocket}`;
+  badge.textContent = `Сокет: ${currentSocket} ❓`;
   badge.className = 'socket-badge' + (currentSocket === 'AM5' ? ' amd' : '');
   currentStep = 0; installedComponents.clear();
   resetSlots();
@@ -264,7 +361,6 @@ function renderComponents() {
 }
 function getCompTypeName(type) { return {cpu:'Процессор',cooler:'Кулер',ram:'ОЗУ',psu:'Блок питания',gpu:'Видеокарта',storage:'Накопитель',case:'Корпус'}[type]||type; }
 
-// === DRAG & DROP (без клика) ===
 function addDragListeners(card, comp) {
   const onStart = (e) => {
     e.preventDefault(); if (card.classList.contains('locked') || card.classList.contains('installed')) return;
@@ -285,7 +381,7 @@ function addDragListeners(card, comp) {
 function highlightSlot(x,y) { clearHighlights(); if(!dragState.comp) return; const s=findSlot(x,y); if(s) s.classList.add('drop-highlight'); }
 function findSlot(x,y) {
   if(!dragState.comp) return null; const step=STEPS.find(s=>s.id===dragState.comp.type); if(!step) return null;
-  const el=document.getElementById(step.slotId); if(!el||!el.classList.contains('active')) return null;
+  const el=document.getElementById(step.slotId); if(!el) return null; // УБРАНА ПРОВЕРКА active - слоты не подсвечиваются
   const r=el.getBoundingClientRect(); return (x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)?el:null;
 }
 function clearHighlights() { document.querySelectorAll('.slot-overlay').forEach(s=>s.classList.remove('drop-highlight','drop-reject')); }
@@ -293,6 +389,18 @@ function clearHighlights() { document.querySelectorAll('.slot-overlay').forEach(
 function handleDrop(comp, slotEl) {
   const step = STEPS.find(s => s.id === comp.type);
   if (!step || step.id !== comp.type) { slotEl.classList.add('drop-reject'); setTimeout(()=>slotEl.classList.remove('drop-reject'),400); return; }
+  
+  // ПРОВЕРКА ПОРЯДКА - нельзя вставить если не тот шаг
+  if (step.id !== STEPS[currentStep].id) {
+    const neededStep = STEPS[currentStep];
+    showMessage('⚠️', 'Неверный порядок!', 
+      `Сначала нужно установить <strong>${neededStep.name}</strong>!<br><br>
+      Соблюдай последовательность сборки компьютера.`, 
+      true);
+    slotEl.classList.add('drop-reject'); setTimeout(()=>slotEl.classList.remove('drop-reject'),400);
+    return;
+  }
+  
   if (comp.type === 'cpu' && comp.socket !== currentSocket) {
     showMessage('❌','Не подходит!','Этот процессор не подходит. На плате сокет <b>'+currentSocket+'</b>, а процессору нужен <b>'+comp.socket+'</b>.',true);
     slotEl.classList.add('drop-reject'); setTimeout(()=>slotEl.classList.remove('drop-reject'),400); return;
@@ -305,15 +413,21 @@ function handleDrop(comp, slotEl) {
   const ne = document.createElement('div'); ne.className='slot-label-installed'; ne.textContent='✓ Установлено'; slotEl.appendChild(ne);
 
   if (comp.type === 'cpu') { const cs=document.getElementById('slot-cooler'); cs.classList.remove('hidden'); cs.classList.add('appearing'); setTimeout(()=>cs.classList.remove('appearing'),400); }
-  // УВЕДОМЛЕНИЕ ПОЯВЛЯЕТСЯ ПОСЛЕ КАЖДОГО КОМПОНЕНТА, ВКЛЮЧАЯ КУЛЕР
   showMessage('✅','Отлично!',EXPLANATIONS[comp.type],false);
   currentStep++; updateSlots(); updateProgress(); renderComponents();
   if(currentStep >= STEPS.length) setTimeout(showCompletion, 1000);
 }
 
 function updateSlots() {
-  STEPS.forEach((step,i)=>{ if(step.id==='cooler') return; const el=document.getElementById(step.slotId); el.classList.remove('active','filled'); if(i<currentStep) el.classList.add('filled'); else if(i===currentStep) el.classList.add('active'); });
-  if(currentStep===1) document.getElementById('slot-cooler').classList.add('active');
+  // УБРАНА активация слотов - они больше не подсвечиваются
+  // Просто показываем/скрываем кулер
+  if(currentStep===1) {
+    const cs=document.getElementById('slot-cooler');
+    if(cs.classList.contains('hidden')) {
+      cs.classList.remove('hidden'); cs.classList.add('appearing');
+      setTimeout(()=>cs.classList.remove('appearing'),400);
+    }
+  }
   document.getElementById('stepNum').textContent = Math.min(currentStep+1,7);
   document.getElementById('stepName').textContent = STEPS[Math.min(currentStep,6)].name;
 }
@@ -337,8 +451,7 @@ function showCompletion() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initGame(); initParticles();
-  // Клик больше не обрабатывается — только drag & drop
+  initParticles();
 });
 
 function initParticles() {
